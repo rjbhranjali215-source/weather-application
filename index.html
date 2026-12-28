@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar">
+      <div class="brand">Weather</div>
+      <div class="controls">
+        <button id="locBtn" class="icon-btn" title="Use My Location">📍 My Location</button>
+        <div class="unit-toggle" role="group" aria-label="Temperature Unit">
+          <button id="unitC" class="unit-btn active">°C</button>
+          <button id="unitF" class="unit-btn">°F</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="search">
+      <input type="text" id="cityInput" placeholder="Enter city name (e.g., Delhi)" spellcheck="false" />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div id="recentContainer" class="recent-wrap" style="display: none;">
+      <span class="recent-label">Recent:</span>
+      <div id="recentChips" class="quick-cities"></div>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Fetching live weather...</p>
+    </div>
+
+    <div id="error" class="error">Invalid city name. Please try again.</div>
+
+    <div id="weather" class="weather">
+      <img id="weatherIcon" src="" alt="weather icon" class="weather-icon" />
+      <h1 id="temp">--°C</h1>
+      <h2 id="city">--</h2>
+      <p id="description">--</p>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <p class="label">Humidity</p>
+          <p id="humidity" class="value">--%</p>
+        </div>
+        <div class="detail-box">
+          <p class="label">Wind Speed</p>
+          <p id="wind" class="value">-- km/h</p>
+        </div>
+        <div class="detail-box">
+          <p class="label">Feels Like</p>
+          <p id="feelsLike" class="value">--°C</p>
+        </div>
+        <div class="detail-box">
+          <p class="label">Pressure</p>
+          <p id="pressure" class="value">-- hPa</p>
+        </div>
+      </div>
+
+      <div class="forecast-section">
+        <h3>5-Day Forecast</h3>
+        <div id="forecast" class="forecast-strip"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
