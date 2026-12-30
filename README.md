@@ -1,22 +1,18 @@
-# Weather Application (v3)
+# Weather Studio (Full-Stack v4 — No MongoDB Required)
 
-A responsive, glassmorphism Weather Application built with plain **HTML, CSS, and JavaScript** using the free **Open-Meteo API** (no API key required).
+## Included Features
+- **Cached Weather API Proxy** (`GET /api/weather?city=...&country=...` with 10-min TTL cache & country-code fallback)
+- **Favorites with Optional Labels** (e.g., `Home`, `College`)
+- **User Preferences Persistence** (`GET/PUT /api/preferences` for `°C`/`°F` and default city)
+- **Weather Alert Rules** (`POST/GET/DELETE /api/alerts` with live banner triggers)
+- **City Comparison Tab** (side-by-side temp, feels-like, humidity, wind)
+- **Search Analytics & Export** (`GET /api/stats`, `GET /api/export?format=json|csv`)
+- **Backend Status Badge** (`Connected` vs `Offline (Local)` + direct Open-Meteo fallback)
 
-## Bug Fixes in v3
-- **Day/Night Icons:** Now requests `is_day` from Open-Meteo and switches between daytime (`d`) and nighttime (`n`) icons automatically.
-- **Snow Showers (WMO 85–86):** Added missing mapping so snow showers display as `"Snow showers"` with the snow icon instead of `"Cloudy"`.
-- **City Disambiguation:** Appends `country_code` (e.g., `Delhi, IN`) to the displayed city name so you can confirm the right location.
-- **Wind Speed Unit Conversion:** Converts wind speed from `km/h` to `mph` when toggling to `°F`.
-
-## Features
-- Live City Search & My Location (Geolocation API)
-- Instant `°C` / `°F` toggle (temperature & wind speed)
-- Humidity, Wind Speed, Feels Like, and Surface Pressure
-- 5-Day Forecast strip
-- Dynamic weather backgrounds
-- Recent searches saved in `localStorage`
-
-## How to Run in VS Code
-1. Extract this zip folder.
-2. Open **VS Code** -> **File** -> **Open Folder...** and select `weather-app-v3`.
-3. Double-click `index.html` to open it in your browser, or use the **Live Server** extension in VS Code.
+## Run Locally
+```bash
+cd backend
+npm install
+npm start
+```
+Open `frontend/index.html` via **VS Code Live Server**.

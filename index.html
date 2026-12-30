@@ -3,31 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weather App</title>
+  <title>Weather Studio — Full-Stack v4</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="card">
-    <div class="top-bar">
-      <div class="brand">Weather</div>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <span class="brand">Weather Studio</span>
+        <span id="statusBadge" class="status-badge offline" title="Backend connection status">
+          <span class="status-dot"></span>
+          <span id="statusText">Checking...</span>
+        </span>
+      </div>
+
       <div class="controls">
-        <button id="locBtn" class="icon-btn" title="Use My Location">📍 My Location</button>
+        <button id="locBtn" class="icon-btn" title="Use My Location">📍 Location</button>
         <div class="unit-toggle" role="group" aria-label="Temperature Unit">
           <button id="unitC" class="unit-btn active">°C</button>
           <button id="unitF" class="unit-btn">°F</button>
         </div>
       </div>
-    </div>
+    </header>
 
-    <div class="search">
-      <input type="text" id="cityInput" placeholder="Enter city name (e.g., Delhi)" spellcheck="false" />
-      <button id="searchBtn">Search</button>
-    </div>
+    <section class="search-section">
+      <div class="search">
+        <input type="text" id="cityInput" placeholder="Search city (e.g., Kanpur, Delhi)" spellcheck="false" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+      </div>
 
-    <div id="recentContainer" class="recent-wrap" style="display: none;">
-      <span class="recent-label">Recent:</span>
-      <div id="recentChips" class="quick-cities"></div>
-    </div>
+      <div class="chips-row">
+        <div id="recentContainer" class="recent-wrap" style="display: none;">
+          <span class="recent-label">Recent</span>
+          <div id="recentChips" class="quick-cities"></div>
+        </div>
+        <div id="favContainer" class="recent-wrap" style="display: none;">
+          <span class="recent-label">Favorites</span>
+          <div id="favChips" class="quick-cities"></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="weatherTab">Weather</button>
+      <button class="tab-btn" data-tab="compareTab">Compare</button>
+      <button class="tab-btn" data-tab="alertsTab">Alerts</button>
+      <button class="tab-btn" data-tab="statsTab">Stats & Export</button>
+    </nav>
 
     <div id="loading" class="loading">
       <div class="spinner"></div>
@@ -36,38 +58,99 @@
 
     <div id="error" class="error">Invalid city name. Please try again.</div>
 
-    <div id="weather" class="weather">
-      <img id="weatherIcon" src="" alt="weather icon" class="weather-icon" />
-      <h1 id="temp">--°C</h1>
-      <h2 id="city">--</h2>
-      <p id="description">--</p>
+    <!-- TAB 1: WEATHER -->
+    <section id="weatherTab" class="tab-panel active">
+      <div id="alertBanner" class="alert-banner" style="display: none;"></div>
 
-      <div class="details-grid">
-        <div class="detail-box">
-          <p class="label">Humidity</p>
-          <p id="humidity" class="value">--%</p>
+      <div id="weather" class="weather">
+        <div class="hero">
+          <img id="weatherIcon" src="" alt="weather icon" class="weather-icon" />
+          <div class="hero-meta">
+            <h1 id="temp">--°C</h1>
+            <div class="city-row">
+              <h2 id="city">--</h2>
+              <span id="favLabelTag" class="label-tag" style="display: none;"></span>
+              <button id="favBtn" class="fav-btn" title="Save to Favorites">☆ Favorite</button>
+            </div>
+            <p id="description">--</p>
+            <p id="cacheMeta" class="cache-meta"></p>
+          </div>
         </div>
-        <div class="detail-box">
-          <p class="label">Wind Speed</p>
-          <p id="wind" class="value">-- km/h</p>
+
+        <div class="details-grid">
+          <div class="detail-box">
+            <p class="label">Humidity</p>
+            <p id="humidity" class="value">--%</p>
+          </div>
+          <div class="detail-box">
+            <p class="label">Wind Speed</p>
+            <p id="wind" class="value">-- km/h</p>
+          </div>
+          <div class="detail-box">
+            <p class="label">Feels Like</p>
+            <p id="feelsLike" class="value">--°C</p>
+          </div>
+          <div class="detail-box">
+            <p class="label">Pressure</p>
+            <p id="pressure" class="value">-- hPa</p>
+          </div>
         </div>
-        <div class="detail-box">
-          <p class="label">Feels Like</p>
-          <p id="feelsLike" class="value">--°C</p>
-        </div>
-        <div class="detail-box">
-          <p class="label">Pressure</p>
-          <p id="pressure" class="value">-- hPa</p>
+
+        <div class="forecast-section">
+          <h3>5-Day Forecast</h3>
+          <div id="forecast" class="forecast-strip"></div>
         </div>
       </div>
+    </section>
 
-      <div class="forecast-section">
-        <h3>5-Day Forecast</h3>
-        <div id="forecast" class="forecast-strip"></div>
+    <!-- TAB 2: COMPARE -->
+    <section id="compareTab" class="tab-panel">
+      <div class="panel-card">
+        <h3>Compare Two Cities</h3>
+        <div class="compare-inputs">
+          <input type="text" id="compareCityA" placeholder="City A (e.g., Delhi)" />
+          <input type="text" id="compareCityB" placeholder="City B (e.g., Chennai)" />
+          <button id="compareBtn" class="primary-sm">Compare</button>
+        </div>
+        <div id="compareResult" class="compare-grid"></div>
       </div>
-    </div>
-  </div>
+    </section>
 
+    <!-- TAB 3: ALERTS -->
+    <section id="alertsTab" class="tab-panel">
+      <div class="panel-card">
+        <h3>Weather Alert Rules</h3>
+        <form id="alertForm" class="alert-form">
+          <input type="text" id="alertCity" placeholder="City (e.g., Kanpur)" required />
+          <select id="alertMetric">
+            <option value="temp_gt">Temp &gt; (°C)</option>
+            <option value="wind_gt">Wind &gt; (km/h)</option>
+            <option value="humidity_gt">Humidity &gt; (%)</option>
+          </select>
+          <input type="number" id="alertValue" placeholder="Value (e.g., 40)" step="any" required />
+          <button type="submit" class="primary-sm">Add Rule</button>
+        </form>
+        <div id="alertsList" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STATS & EXPORT -->
+    <section id="statsTab" class="tab-panel">
+      <div class="panel-card">
+        <div class="stats-header">
+          <h3>Search Analytics</h3>
+          <div class="export-actions">
+            <a id="exportJsonLink" class="ghost-sm" href="http://localhost:5000/api/export?format=json" target="_blank">JSON</a>
+            <a id="exportCsvLink" class="ghost-sm" href="http://localhost:5000/api/export?format=csv" target="_blank">CSV</a>
+          </div>
+        </div>
+        <div id="statsSummary" class="stats-kpis"></div>
+        <div id="topCitiesList" class="list-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
   <script src="script.js"></script>
 </body>
 </html>
